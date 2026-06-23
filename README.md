@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# SubTrack 💳 — 订阅费用管理
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Stack](https://img.shields.io/badge/Stack-React%2BVite%2BTypeScript%2BTailwind-blue.svg)]()
 
-Currently, two official plugins are available:
+> 追踪订阅费用，掌握每月支出。日历视图、续费提醒、费用统计。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🎯 功能
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 功能 | 说明 |
+|------|------|
+| 💰 **费用统计** | 自动折算月费/年费，一目了然 |
+| 📅 **续费提醒** | 倒计时进度条，紧急到期红框预警 |
+| 🏷 **分类管理** | 娱乐/工具/生活/学习/健身/工作，分类颜色标记 |
+| 🔍 **过滤排序** | 按分类筛选，按日期/费用/名称排序 |
+| 💾 **本地存储** | 数据存 localStorage，不上云 |
+| 🌙 **深色主题** | 开发者友好 |
 
-## Expanding the ESLint configuration
+## 🆚 对比其他方案
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| 特性 | SubTrack | Excel记账 | 订阅App |
+|------|----------|-----------|---------|
+| 续费提醒 | ✅ 进度条+预警 | ❌ 手动 | ✅ 通知 |
+| 费用统计 | ✅ 自动折算 | ❌ 手动公式 | ✅ |
+| 本地存储 | ✅ | ✅ | ❌ 需登录 |
+| 深色主题 | ✅ | ❌ | 视App |
+| 开源免费 | ✅ | ✅ | ❌ 订阅 |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠 技术栈
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- React 18 + TypeScript
+- Vite 6 + Tailwind CSS 4
+- 纯前端 SPA，无需后端
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 快速开始
+
+```bash
+git clone https://github.com/PHclaw/subtrack.git
+cd subtrack
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ❓ 常见问题
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 订阅数据存在哪里？
+数据存浏览器的 localStorage，不上云，换设备需手动导出。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
+### 如何添加订阅？
+点击右上角「+ 添加」按钮，填写名称、费用、周期、下次续费日期即可。
+
+### 续费提醒怎么用？
+添加订阅时勾选「到期提醒」，进度条会显示剩余天数，≤3天红框预警，≤7天黄色提示。
+
+### 支持哪些计费周期？
+支持月付、年付、周付三种，系统自动折算成月费/年费对比。
+
+### 免费开源吗？
+完全免费，MIT 开源，欢迎 PR。
+
+## 📄 License
+
+MIT
+
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SubTrack",
+  "description": "订阅费用管理工具，追踪每月订阅支出，续费提醒，费用统计。",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
   },
-])
-```
+  "author": {
+    "@type": "Organization",
+    "name": "PHclaw"
+  }
+}
+</script>
